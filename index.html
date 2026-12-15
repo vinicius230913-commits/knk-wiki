@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@knk.selbstmord — Wiki</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --border: #a2a9b1;
+      --border-soft: #eaecf0;
+      --text: #202122;
+      --muted: #54595d;
+      --link: #3366cc;
+      --link-hover: #2a4b8d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand span {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .search-box {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 14px;
+      width: 240px;
+      max-width: 100%;
+    }
+
+    .layout {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .sidebar h3 {
+      font-size: 13px;
+      color: var(--text);
+      margin: 0 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar li {
+      margin: 6px 0;
+    }
+
+    .article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 34px;
+    }
+
+    .article-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+
+    .article-header h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 400;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .infobox {
+      float: right;
+      width: 280px;
+      margin: 0 0 18px 24px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      border-collapse: collapse;
+    }
+
+    .infobox caption {
+      background: #eaecf0;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .infobox th,
+    .infobox td {
+      padding: 7px 9px;
+      border-top: 1px solid var(--border-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .infobox th {
+      width: 42%;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 400;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-top: 26px;
+      clear: none;
+    }
+
+    .placeholder {
+      background: #f1f3f5;
+      padding: 1px 5px;
+      border-radius: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #495057;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--muted);
+      clear: both;
+    }
+
+    .hidden-section {
+      display: none;
+    }
+
+    @media (max-width: 780px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 18px;
+      }
+
+      .article {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      Wiki de Perfis
+      <span>Enciclopédia independente</span>
+    </div>
+    <input
+      id="searchInput"
+      class="search-box"
+      type="search"
+      placeholder="Filtrar seções..."
+      aria-label="Filtrar seções do artigo"
+    >
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Conteúdo">
+      <h3>Conteúdo</h3>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#historia">História</a></li>
+        <li><a href="#conteudo">Conteúdo e estilo</a></li>
+        <li><a href="#videos">Vídeos em destaque</a></li>
+        <li><a href="#ligacoes">Ligações externas</a></li>
+      </ul>
+    </nav>
+
+    <main class="article" id="inicio">
+      <div class="article-header">
+        <h1>@knk.selbstmord</h1>
+      </div>
+      <div class="subtitle">Origem: enciclopédia independente (rascunho em formato wiki)</div>
+
+      <table class="infobox">
+        <caption>@knk.selbstmord</caption>
+        <tbody>
+          <tr>
+            <th>Nome de usuário</th>
+            <td>@knk.selbstmord</td>
+          </tr>
+          <tr>
+            <th>Plataforma</th>
+            <td>TikTok</td>
+          </tr>
+          <tr>
+            <th>Categoria</th>
+            <td>Criador de conteúdo / Edições de anime (<em>anime edits</em>)</td>
+          </tr>
+          <tr>
+            <th>Idioma</th>
+            <td>Português</td>
+          </tr>
+          <tr>
+            <th>Ano de criação</th>
+            <td><span class="placeholder">[Inserir ano]</span></td>
+          </tr>
+          <tr>
+            <th>Status</th>
+            <td><span class="placeholder">[Ativo / Em pausa]</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        <strong>@knk.selbstmord</strong> é um perfil brasileiro no TikTok dedicado à
+        publicação de vídeos curtos no estilo <em>anime edits</em>. O conteúdo reúne
+        recortes sincronizados com trilha sonora, transições e estética visual voltada
+        para comunidades de animação japonesa na plataforma.
+      </p>
+
+      <section class="wiki-section" id="historia">
+        <h2>História</h2>
+        <p>
+          O perfil <strong>@knk.selbstmord</strong> passou a publicar vídeos curtos de
+          edição de anime no TikTok em <span class="placeholder">[inserir mês e ano]</span>.
+          <span class="placeholder">[Descreva aqui o primeiro vídeo que ganhou destaque ou o motivo da criação da conta.]</span>
+        </p>
+      </section>
+
+      <section class="wiki-section" id="conteudo">
+        <h2>Conteúdo e estilo</h2>
+        <ul>
+          <li><strong>Formato principal.</strong> Vídeos verticais curtos com cortes no ritmo da música (<em>beat sync</em>).</li>
+          <li><strong>Obras frequentes.</strong> <span class="placeholder">[Listar os animes ou personagens mais editados no perfil.]</span></li>
+          <li><strong>Estética visual.</strong> <span class="placeholder">[Descrever paleta de cores, filtros, efeitos de câmera e tipografia usados.]</span></li>
+          <li><strong>Trilha sonora.</strong> <span class="placeholder">[Indicar os gêneros musicais mais recorrentes nos vídeos.]</span></li>
+        </ul>
+      </section>
+
+      <section class="wiki-section" id="videos">
+        <h2>Vídeos em destaque</h2>
+        <ul>
+          <li>
+            <strong><span class="placeholder">[Título ou tema do vídeo 1]</span></strong>
+            — <span class="placeholder">[Data de publicação]</span>
+            — <span class="placeholder">[Resumo curto ou marca de visualizações]</span>
+          </li>
+          <li>
+            <strong><span class="placeholder">[Título ou tema do vídeo 2]</span></strong>
+            — <span class="placeholder">[Data de publicação]</span>
+            — <span class="placeholder">[Resumo curto ou marca de visualizações]</span>
+          </li>
+          <li>
+            <strong><span class="placeholder">[Título ou tema do vídeo 3]</span></strong>
+            — <span class="placeholder">[Data de publicação]</span>
+            — <span class="placeholder">[Resumo curto ou marca de visualizações]</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="wiki-section" id="ligacoes">
+        <h2>Ligações externas</h2>
+        <ul>
+          <li>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
+              Perfil @knk.selbstmord no TikTok
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <div class="note">
+        Para editar o artigo, abra este arquivo em qualquer editor de texto e substitua os campos cinzas entre colchetes.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const sections = document.querySelectorAll(".wiki-section");
+
+    searchInput.addEventListener("input", () => {
+      const term = searchInput.value.trim().toLowerCase();
+      sections.forEach((section) => {
+        const matches = !term || section.textContent.toLowerCase().includes(term);
+        section.classList.toggle("hidden-section", !matches);
+      });
+    });
+  </script>
+</body>
+</html>
